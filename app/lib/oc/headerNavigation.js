@@ -171,7 +171,7 @@ function headernavigation() {
                 '{{\'Promo\' | r | xlat}}',
                 '</a>',
                 '</li>',
-                '<li class="products navItems" ng-class="{\'active\': isActive([\'tts_marketing\'])}" ng-show="adminUser || user.Username === \'ThomsponThrift_ncrosby@thompsonthrift.com\' || user.Username === \'ThomsponThrift_kwhitaker@thompsonthrift.com\' || user.Username === \'ThomsponThrift_mhettinger@thompsonthrift.com\'">',
+                '<li class="products navItems" ng-class="{\'active\': isActive([\'tts_marketing\'])}" ng-show="adminUser">',
                     '<a class="nav-link" href="catalog/tts_marketing">',
                         '{{\'Marketing\' | r | xlat}}',
                     '</a>',
