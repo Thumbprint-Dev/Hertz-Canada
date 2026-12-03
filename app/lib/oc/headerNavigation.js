@@ -239,9 +239,12 @@ function headernavigation() {
                 '<div class="product-search pull-right col-md-4 col-lg-2" style="margin-top:10px;">',
                 // '<productsearchinput></productsearchinput>',
                 '<ul class="user-search">',
-                //'<li>',
-               // '<productsearchinputnav></productsearchinputnav>',
-               // '</li>',
+                // Search icon beside the account icon; it slides the product search bar down from the
+                // top (lib/oc/ProductSearchInput.js, with search as you type). Back on Dec 2026 at
+                // Monika's request; it had been commented out in the US theme this site came from.
+                '<li>',
+                '<productsearchinputnav></productsearchinputnav>',
+                '</li>',
                 '<li class="user-icon">',
                 '<a href="admin">',
                 '<i class="fa fa-user"></i>',

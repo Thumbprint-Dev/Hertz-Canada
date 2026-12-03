@@ -20,6 +20,11 @@ function largeshipaddresssearch() {
         return [
             '<style>',
             '.largeaddress .dropdown-menu  { background-color:#fff;}',
+            // custom.css makes every dropdown link white (for the black header menus), which left
+            // these suggestions white on white until one was highlighted. Dark text here, and
+            // hover looks like the highlighted row (Dec 2026).
+            '.largeaddress .dropdown-menu > li > a {color:#000;}',
+            '.largeaddress .dropdown-menu > li > a:hover, .largeaddress .dropdown-menu > li > a:focus {background-color:#000; color:#fff;}',
             '.largeaddress .dropdown-menu .active > a {background-color:#000 !important; color:#fff;}',
             '.count {float;left; color:#000; position:relative;left: 10px; margin:0; padding:0;}',
             '</style>',
@@ -135,6 +140,11 @@ function largebilladdresssearch() {
         return [
             '<style>',
             '.largeaddress .dropdown-menu  { background-color:#fff;}',
+            // custom.css makes every dropdown link white (for the black header menus), which left
+            // these suggestions white on white until one was highlighted. Dark text here, and
+            // hover looks like the highlighted row (Dec 2026).
+            '.largeaddress .dropdown-menu > li > a {color:#000;}',
+            '.largeaddress .dropdown-menu > li > a:hover, .largeaddress .dropdown-menu > li > a:focus {background-color:#000; color:#fff;}',
             '.largeaddress .dropdown-menu .active > a {background-color:#000 !important; color:#fff;}',
             '.count {float;left; color:#000; position:relative;left: 10px; margin:0; padding:0;}',
             '</style>',

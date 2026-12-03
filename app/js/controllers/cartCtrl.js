@@ -107,18 +107,28 @@ function ($scope, $routeParams, $location, $451, Order, OrderConfig, User, Punch
 
 	$scope.removeItem = function(item) {
 		if (confirm('Are you sure you wish to remove this item from your cart?') == true) {
+			// Current Four51 version (as merged into the Hertz Standard theme): the last item
+			// removed empties the cart and goes back to the catalog; otherwise the shipping choice
+			// is cleared (the total changed) and saved.
 			Order.deletelineitem($scope.currentOrder.ID, item.ID,
 				function(order) {
-					$scope.currentOrder = order;
-					Order.clearshipping($scope.currentOrder);
 					if (!order) {
+						$scope.currentOrder = null;
 						$scope.user.CurrentOrderID = null;
 						User.save($scope.user, function(){
 							$location.path('catalog');
 						});
 					}
-					$scope.displayLoadingIndicator = false;
-					$scope.actionMessage = 'Your Changes Have Been Saved';
+					else {
+						$scope.currentOrder = order;
+						if (!$scope.isEditforApproval) {
+							Order.clearshipping($scope.currentOrder);
+						}
+						$scope.saveChanges(function(){
+							$scope.displayLoadingIndicator = false;
+							$scope.actionMessage = 'Your Changes Have Been Saved';
+						});
+					}
 				},
 				function (ex) {
 					$scope.errorMessage = ex.Message.replace(/\<<Approval Page>>/g, 'Approval Page');
