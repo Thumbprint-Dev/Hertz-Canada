@@ -127,7 +127,12 @@
 					  <customselectionfield customfield="field" ng-if="field.ControlType == 'Selection'" ng-required="field.IsRequired" />
 				  </div>
 			  </div>-->
-			  
+
+			  <!-- Employee ID for every shopper (order field HTZCA_Employee_ID). Saved on the order so it can be pulled in the line item report. Required comes from the field's Required box in Four51 admin. -->
+			  <div class="htzca-employee-id" ng-repeat="field in currentOrder.OrderFields | filter:{Name:'HTZCA_Employee_ID'}" style="margin-top:18px;">
+				  <octextfield customfield="field" ng-if="field.ControlType == 'Text'" label="Employee ID"></octextfield>
+			  </div>
+
 			  <div class="champion-order-panel" ng-if="hertzChampionUser || dollarChampionUser || thriftyChampionUser" ng-init="championReturnExchange = championReturnExchange || !!(((currentOrder.OrderFields | filter:{Name:'CG_IntegrationField2'})[0] || {}).Value); championOtherReason = championOtherReason || !!(((currentOrder.OrderFields | filter:{Name:'CG_IntegrationField5'})[0] || {}).Value)">
 				  <h4>Uniform Champion Order Details</h4>
 				  <p>Enter the employee number for the individual you are ordering on behalf of, then select why this order is being placed. This information helps the Hertz approval team review the order faster.</p>

@@ -74,5 +74,13 @@
             <label>&nbsp;</label>
             <select multiple size="35" required class="form-control" ng-options="key as (value | r | xlat) for (key,value) in report.ColumnOptions" ng-model="report.SelectedColumns"><option value=""></option></select>
         </div>
+        <!-- Order field columns (e.g. Employee ID), same picker as the Order report. Only shows if Four51 offers order fields for this report type. -->
+        <div ng-if="report.OrderFieldColumnOptions">
+            <h3>{{'Display Order Field Columns' | r | xlat}}</h3>
+            <div>
+                <label></label>
+                <select multiple size="10" class="form-control" ng-options="key as value for (key,value) in report.OrderFieldColumnOptions" ng-model="report.SelectedOrderFieldColumns"><option value=""></option></select>
+            </div>
+        </div>
     </div>
 </div>
