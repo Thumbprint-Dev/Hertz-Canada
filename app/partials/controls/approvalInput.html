@@ -119,7 +119,7 @@
 </style>
 <div>
     <loadingindicator ng-show="loadingIndicator" title="Please wait while we process your request."></loadingindicator>
-    <div class="approval-order-fields" ng-show="order.OrderFields && order.OrderFields.length" ng-init="fieldLabelOverrides = {'CG_IntegrationField1': 'Employee Number', 'CG_IntegrationField2': 'If placing an order on behalf of an employee for an exchange, please include the RMA number you were', 'CG_IntegrationField5': 'Please provide a brief reason for placing this order on behalf of this employee.'}">
+    <div class="approval-order-fields" ng-show="order.OrderFields && order.OrderFields.length" ng-init="fieldLabelOverrides = {'CG_IntegrationField1': 'Employee Number', 'CG_IntegrationField2': 'If placing an order on behalf of an employee for an exchange, please include the RMA number you were', 'CG_IntegrationField5': 'Please provide a brief reason for placing this order on behalf of this employee.', 'CG_IntegrationField7': 'Employee ID'}">
         <h4>Order Details</h4>
         <div class="approval-order-field" ng-repeat="field in order.OrderFields" ng-if="field.Value !== undefined && field.Value !== null && field.Value !== ''">
             <span class="approval-order-field-label">{{fieldLabelOverrides[field.Name] || field.Label || field.Name}}</span>

@@ -57,7 +57,7 @@
         <h3>{{'Display Order Field Columns' | r | xlat}}</h3>
         <div>
             <label></label>
-            <select multiple size="10" class="form-control" ng-options="key as value for (key,value) in report.OrderFieldColumnOptions" ng-model="report.SelectedOrderFieldColumns"><option value=""></option></select>
+            <select multiple size="10" class="form-control" ng-options="key as (key == 'CG_IntegrationField7' ? 'Employee ID' : value) for (key,value) in report.OrderFieldColumnOptions" ng-model="report.SelectedOrderFieldColumns"><option value=""></option></select>
         </div>
     </div>
 </div>
