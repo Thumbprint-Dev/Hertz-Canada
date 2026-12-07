@@ -128,8 +128,8 @@
 				  </div>
 			  </div>-->
 
-			  <!-- Employee ID for every shopper (order field CG_IntegrationField7, which syncs to Zoho custom field 7; label overridden to "Employee ID" because the CG field label is generic). Saved on the order so it can be pulled in the line item report. Required comes from the field's Required box in Four51 admin. -->
-			  <div class="htzca-employee-id" ng-repeat="field in currentOrder.OrderFields | filter:{Name:'CG_IntegrationField7'}" style="margin-top:18px;">
+			  <!-- Employee ID for every shopper (order field CG_IntegrationField7, which syncs to Zoho custom field 7; label overridden to "Employee ID" because the CG field label is generic). Saved on the order so it can be pulled in the line item report. Always required: ng-init sets field.Required, which makes the input required, adds the asterisk, blocks Submit and lists it in the checkout errors. -->
+			  <div class="htzca-employee-id" ng-repeat="field in currentOrder.OrderFields | filter:{Name:'CG_IntegrationField7'}" ng-init="field.Required = true" style="margin-top:18px;">
 				  <octextfield customfield="field" ng-if="field.ControlType == 'Text'" label="Employee ID"></octextfield>
 			  </div>
 
